@@ -2,19 +2,40 @@
 
 En nettside for unge som har en mamma eller pappa med Parkinson. Ærlige svar, uten å pynte på det og uten å skremme.
 
+Laget av Christina, som selv er pårørende.
+
 Ren HTML, CSS og JavaScript. Ingen rammeverk, ingen byggesteg og ingen avhengigheter.
+
+> **Status:** Prototype. Innholdet er ikke kvalitetssikret av helsepersonell ennå (se [Før lansering](#før-lansering)).
+
+## Hva finnes på siden
+
+| Seksjon                                   | Hva den gjør                                                                                                   |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| **Hero**                                  | Velg om du tenker på pappa eller mamma. Tekstene og fargene (blå/lilla) tilpasses valget.                      |
+| **Er det pappa, eller er det Parkinson?** | Kort som snus. Forsiden er noe du kanskje har lagt merke til, baksiden forklarer hvilket symptom det kan være. |
+| **Ting du kanskje lurer på**              | Spørsmål og svar som kan åpnes og lukkes.                                                                      |
+| **Myte eller fakta?**                     | En liten quiz med forklaring etter hvert svar.                                                                 |
+| **Kjente med Parkinson**                  | Kort om kjente personer som har vært åpne om sykdommen, med kilder.                                            |
+| **Hvordan har du det, egentlig?**         | Følelsesknapper som gir et støttende svar. Ingenting lagres.                                                   |
+| **Snakk med noen**                        | Hvor du kan få hjelp, og nødnummer.                                                                            |
+
+Andre funksjoner:
+
+- **Mørk modus som standard**, med en knapp i menyen for å bytte til lys modus.
+- **Mobilvennlig**, med egen «Meny»-knapp på små skjermer.
+- **Tilgjengelig**: kan brukes med tastatur og skjermleser, og respekterer «reduser bevegelse».
 
 ## Mappestruktur
 
 ```
-dopamin/
 ├── index.html        Sidens struktur og faste tekster
 ├── css/
 │   └── style.css     All styling, delt i nummererte seksjoner
 ├── js/
-│   ├── content.js    ALT innhold: kort, spørsmål, quiz og følelser
+│   ├── content.js    ALT innhold: kort, spørsmål, quiz, kjente og følelser
 │   └── main.js       Logikken som bygger siden ut fra content.js
-├── fonts/            Fontfilene (se under)
+├── fonts/            Unbounded og Figtree (woff2), lastet fra eget domene
 ├── _headers          Sikkerhetsheadere for Netlify
 └── README.md
 ```
@@ -23,8 +44,10 @@ dopamin/
 
 JavaScript-modulene (`type="module"`) virker ikke hvis du bare dobbeltklikker på `index.html`. Siden må kjøres via en lokal server:
 
-- I VS Code: installer **Live Server** og velg *Open with Live Server*, eller
+- I VS Code: installer **Live Server** og velg _Open with Live Server_, eller
 - i terminalen: `npx serve .`
+
+Med Live Server vil konsollen vise en feil om at et «inline script» er blokkert av Content Security Policy. Det er Live Servers eget skript for automatisk oppdatering, og ikke en feil i siden. Meldingen dukker ikke opp når siden er publisert.
 
 ## Endre innhold
 
@@ -32,26 +55,38 @@ Alle tekstene ligger i `js/content.js`. Der kan fagfolk rette tekstene uten å r
 
 Ord i krøllparenteser byttes automatisk etter om brukeren har valgt pappa eller mamma:
 
-| Skriv   | Pappa | Mamma  |
-|---------|-------|--------|
-| `{p}`   | pappa | mamma  |
-| `{P}`   | Pappa | Mamma  |
-| `{han}` | han   | hun    |
-| `{Han}` | Han   | Hun    |
-| `{ham}` | ham   | henne  |
-| `{hans}`| hans  | hennes |
+| Skriv    | Pappa | Mamma  |
+| -------- | ----- | ------ |
+| `{p}`    | pappa | mamma  |
+| `{P}`    | Pappa | Mamma  |
+| `{han}`  | han   | hun    |
+| `{Han}`  | Han   | Hun    |
+| `{ham}`  | ham   | henne  |
+| `{hans}` | hans  | hennes |
 
-Fargene endres i toppen av `css/style.css` (seksjon 2).
+Kortene under «Kjente med Parkinson» (`famous` i `content.js`) bruker ikke disse ordene, siden de handler om navngitte personer. Hvert kort har en liste med kilder. Sjekk at faktaene fortsatt stemmer før lansering.
+
+### Farger og tema
+
+Fargene står i toppen av `css/style.css` (seksjon 2). Hver farge er skrevet som `light-dark(lys, mørk)`, så du endrer begge modusene på samme sted.
+
+- Pappa er blå og er standard. Mamma (lilla) overstyrer når `<html data-parent="mamma">`.
+- Siden starter i mørk modus. Knappen i menyen setter `<html data-theme="light">`.
+- Valget av modus lagres ikke, så siden starter mørk hver gang. Det er med vilje, for å slippe localStorage (se personvern).
 
 ## Fonter
 
-Fontene lastes fra din egen server i stedet for fra Google. Da sendes ikke brukernes IP-adresser til Google. Det er viktig for personvernet i Norge og EU.
+Fontene ligger i `fonts/` og lastes fra ditt eget domene i stedet for fra Google. Da sendes ikke brukernes IP-adresser til Google. Det er viktig for personvernet i Norge og EU.
 
-1. Gå til **gwfh.mranftl.com** (Google Webfonts Helper).
-2. Last ned **Unbounded** (vekt 700) og **Figtree** (vekt 400 og 700) som `woff2`, med tegnsettet *latin*.
-3. Legg filene i `fonts/`. Sjekk at filnavnene stemmer med `@font-face` øverst i `css/style.css`. Hvis ikke, retter du navnene der.
+| Fil                              | Brukes til    |
+| -------------------------------- | ------------- |
+| `unbounded-v7-latin-700.woff2`   | Overskrifter  |
+| `figtree-v5-latin-regular.woff2` | Brødtekst     |
+| `figtree-v5-latin-700.woff2`     | Fet brødtekst |
 
-Uten fontfilene viser siden systemfonter, så den fungerer uansett.
+Vil du bytte eller oppdatere en font, laster du den ned som `woff2` med tegnsettet _latin_ fra **gwfh.mranftl.com** (Google Webfonts Helper). Sjekk at filnavnet stemmer med `@font-face` øverst i `css/style.css`.
+
+Mangler en fontfil, viser siden systemfonter, så den fungerer uansett.
 
 ## Sikkerhet og personvern
 
@@ -67,17 +102,32 @@ Siden lagrer ingenting om brukerne, men den er likevel satt opp for å være sik
 
 Test sikkerheten etter publisering på **securityheaders.com** og **observatory.mozilla.org**.
 
-### Publisering
+## Publisering
 
-- **Netlify (anbefalt):** dra mappen inn på app.netlify.com/drop, eller koble til GitHub-repoet. `_headers` brukes automatisk.
-- **GitHub Pages:** fungerer også, men kan ikke sette egne headere. CSP-en i `index.html` gir likevel god beskyttelse. `frame-ancestors` og HSTS virker bare som header.
+### Netlify (anbefalt)
+
+1. På app.netlify.com velger du **Add new site → Import an existing project → GitHub**.
+2. Finner du ikke repoet, klikker du **Configure the Netlify app on GitHub** og gir Netlify tilgang til `Dopamin-`.
+3. Bruk disse innstillingene:
+   - **Branch:** `main`
+   - **Build command:** tom
+   - **Publish directory:** `.`
+4. Klikk **Deploy**.
+
+Etter dette publiseres siden på nytt hver gang du pusher til `main`. `_headers` brukes automatisk.
+
+### GitHub Pages
+
+Fungerer også, men kan ikke sette egne headere. CSP-en i `index.html` gir likevel god beskyttelse, men `frame-ancestors` og HSTS virker bare som header.
 
 ## Før lansering
 
 - [ ] Tekstene er kvalitetssikret av nevrosykepleier
 - [ ] Kortene om bevegelse, frysing og trening er gjennomgått av fysioterapeut
+- [ ] Faktaene og kildene under «Kjente med Parkinson» er sjekket og lenkene virker
 - [ ] Fjern `prototype-banner` øverst i `index.html`
-- [ ] Fontfilene ligger i `fonts/`
+- [x] Fontfilene ligger i `fonts/`
 - [ ] Testet på mobil, med tastatur og med skjermleser
+- [ ] Fargekontrast er sjekket i både lys og mørk modus (for eksempel med Lighthouse)
 - [ ] Sikkerhetsheadere er sjekket på securityheaders.com
 - [ ] Siden er sendt til Norges Parkinsonforbund

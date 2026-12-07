@@ -11,7 +11,7 @@
  * finnes bare i minnet mens siden er åpen, og forsvinner når den lukkes.
  */
 
-import { words, cards, faq, quiz, moods } from "./content.js";
+import { words, cards, faq, quiz, moods, famous } from "./content.js";
 
 /* ============================================================
    Tilstand (state) – alt siden trenger å huske mens den er åpen
@@ -242,6 +242,51 @@ function renderMoods() {
 }
 
 /* ============================================================
+   Kjente med Parkinson
+   (avhenger ikke av pappa/mamma, så den tegnes bare én gang)
+   ============================================================ */
+function renderFamous() {
+  const items = famous.map((person) => {
+    const links = person.sources.map((source) =>
+      el("a", {
+        text: source.label,
+        attrs: {
+          href: source.url,
+          target: "_blank",
+          rel: "noopener noreferrer",
+        },
+      }),
+    );
+
+    return el("article", { className: "famous-card" }, [
+      el("div", { className: "famous-top" }, [
+        el("span", {
+          className: "monogram",
+          text: person.initials,
+          attrs: { "aria-hidden": "true" },
+        }),
+        el("div", {}, [
+          el("h3", { text: person.name }),
+          el("p", { className: "famous-role", text: person.role }),
+        ]),
+      ]),
+      el("p", { className: "famous-fact", text: person.fact }),
+      el("p", { text: person.story }),
+      el("p", { className: "famous-lesson" }, [
+        el("strong", { text: "Det historien viser: " }),
+        person.lesson,
+      ]),
+      el("p", { className: "famous-sources" }, [
+        "Kilde: ",
+        ...links.flatMap((a, i) => (i ? [", ", a] : [a])),
+      ]),
+    ]);
+  });
+
+  document.getElementById("famous-list").replaceChildren(...items);
+}
+
+/* ============================================================
    Pappa / mamma
    ============================================================ */
 function setParent(parent) {
@@ -375,3 +420,4 @@ document.getElementById("mood-buttons").addEventListener("click", (event) => {
    ============================================================ */
 setTheme("dark");
 setParent("pappa");
+renderFamous();

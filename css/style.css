@@ -116,7 +116,7 @@ h3 {
   margin: 0;
   font-family: var(--font-display);
   line-height: 1.08;
-  letter-spacing: -0.02em;
+  letter-spacing: 0; /* var: -0.02em (strammere) */
   text-wrap: balance;
 }
 
@@ -604,6 +604,83 @@ details > div {
   margin-top: 18px;
   color: var(--muted);
   font-weight: 700;
+}
+
+/* ---------- 8b. Kjente med Parkinson ---------- */
+.famous-section {
+  background: var(--soft);
+}
+
+.famous-intro {
+  margin-top: 12px;
+}
+
+.famous-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.famous-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.famous-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.monogram {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--gradient);
+  color: var(--on-accent);
+  font: 700 20px var(--font-display);
+}
+
+.famous-card h3 {
+  font-size: 22px;
+}
+.famous-role {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.famous-fact {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: var(--gradient);
+  color: var(--on-accent);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.famous-lesson {
+  margin-top: auto;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--soft);
+  font-size: 16px;
+}
+
+.famous-sources {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 14px;
 }
 
 /* ---------- 9. Følelser ---------- */

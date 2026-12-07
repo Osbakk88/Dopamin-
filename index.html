@@ -1,10 +1,10 @@
-<!DOCTYPE html>
-<html lang="no" data-parent="pappa">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html>
+<html lang="no" data-parent="pappa" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <!--
+    <!--
     Sikkerhet: Content Security Policy (CSP).
     Siden får bare laste filer fra sitt eget domene. Ingen eksterne skript,
     ingen sporing, ingen skjemaer som sender data noe sted.
@@ -12,152 +12,244 @@
     som er den sterkeste varianten. Denne meta-taggen er en ekstra sikring
     hvis siden ligger et sted der du ikke kan sette headere (f.eks. GitHub Pages).
   -->
-  <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-  <title>Dopamin?</title>
-  <meta name="description" content="For unge som har en mamma eller pappa med Parkinson. Ærlige svar, uten å pynte på det og uten å skremme.">
+    <title>Dopamin?</title>
+    <meta
+      name="description"
+      content="For unge som har en mamma eller pappa med Parkinson. Ærlige svar, uten å pynte på det og uten å skremme."
+    />
 
-  <link rel="stylesheet" href="css/style.css">
-  <!-- type="module" gjør at skriptet lastes etter at HTML-en er klar -->
-  <script type="module" src="js/main.js"></script>
-</head>
-<body>
-
-  <!-- Fjern denne linjen når innholdet er kvalitetssikret -->
-  <div class="prototype-banner">Prototype · innholdet er ikke kvalitetssikret av helsepersonell ennå</div>
-
-  <!-- ===== Navigasjon ===== -->
-  <nav class="nav" aria-label="Hovedmeny">
-    <a class="logo" href="#top">
-      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
-        <defs>
-          <linearGradient id="logo-gradient" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0"></stop>
-            <stop offset="1"></stop>
-          </linearGradient>
-        </defs>
-        <path class="logo-ring" d="M13 6l9 5.2v10.4L13 26.8 4 21.6V11.2z"></path>
-        <path class="logo-arms" d="M22 11.2l6-3.5M22 21.6l6 3.5"></path>
-        <circle class="logo-hole" cx="13" cy="16.4" r="3.4"></circle>
-      </svg>
-      Dopamin?
-    </a>
-    <div class="nav-links">
-      <a href="#kort">Er det Parkinson?</a>
-      <a href="#sporsmal">Spørsmål</a>
-      <a href="#quiz">Myte eller fakta</a>
-      <a href="#deg">Hvordan har du det?</a>
-      <a href="#hjelp">Snakk med noen</a>
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- type="module" gjør at skriptet lastes etter at HTML-en er klar -->
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <!-- Fjern denne linjen når innholdet er kvalitetssikret -->
+    <div class="prototype-banner">
+      Prototype · innholdet er ikke kvalitetssikret av helsepersonell ennå
     </div>
-  </nav>
 
-  <main>
-    <!-- ===== Hero ===== -->
-    <header class="band hero" id="top">
-      <div class="wrap hero-grid">
-        <h1>Når <span class="parent-word" data-word="p">pappa</span> har Parkinson, er det lov å lure.</h1>
-        <div>
-          <p class="lead">Parkinson skjer når hjernen lager for lite dopamin. Her får du som er ung ærlige svar, uten å pynte på det og uten å skremme.</p>
-          <div class="parent-picker">
-            <span id="picker-label">Jeg tenker på:</span>
-            <div class="segmented" role="group" aria-labelledby="picker-label">
-              <button type="button" data-parent="pappa" aria-pressed="true">Pappa</button>
-              <button type="button" data-parent="mamma" aria-pressed="false">Mamma</button>
+    <!-- ===== Navigasjon ===== -->
+    <nav class="nav" aria-label="Hovedmeny">
+      <a class="logo" href="#top">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+          <defs>
+            <linearGradient id="logo-gradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0"></stop>
+              <stop offset="1"></stop>
+            </linearGradient>
+          </defs>
+          <path
+            class="logo-ring"
+            d="M13 6l9 5.2v10.4L13 26.8 4 21.6V11.2z"
+          ></path>
+          <path class="logo-arms" d="M22 11.2l6-3.5M22 21.6l6 3.5"></path>
+          <circle class="logo-hole" cx="13" cy="16.4" r="3.4"></circle>
+        </svg>
+        Dopamin?
+      </a>
+      <div class="nav-links">
+        <a href="#kort">Er det Parkinson?</a>
+        <a href="#sporsmal">Spørsmål</a>
+        <a href="#quiz">Myte eller fakta</a>
+        <a href="#deg">Hvordan har du det?</a>
+        <a href="#hjelp">Snakk med noen</a>
+        <button type="button" class="theme-toggle" id="theme-toggle">
+          Lys modus
+        </button>
+      </div>
+    </nav>
+
+    <main>
+      <!-- ===== Hero ===== -->
+      <header class="band hero" id="top">
+        <div class="wrap hero-grid">
+          <h1>
+            Når <span class="parent-word" data-word="p">pappa</span> har
+            Parkinson, er det lov å lure.
+          </h1>
+          <div>
+            <p class="lead">
+              Parkinson skjer når hjernen lager for lite dopamin. Her får du som
+              er ung ærlige svar, uten å pynte på det og uten å skremme.
+            </p>
+            <div class="parent-picker">
+              <span id="picker-label">Jeg tenker på:</span>
+              <div
+                class="segmented"
+                role="group"
+                aria-labelledby="picker-label"
+              >
+                <button type="button" data-parent="pappa" aria-pressed="true">
+                  Pappa
+                </button>
+                <button type="button" data-parent="mamma" aria-pressed="false">
+                  Mamma
+                </button>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </header>
+      </header>
 
-    <!-- ===== Kort: Er det pappa, eller er det Parkinson? ===== -->
-    <section class="band cards-section" id="kort" aria-labelledby="kort-title">
-      <div class="wrap">
-        <div class="section-head">
+      <!-- ===== Kort: Er det pappa, eller er det Parkinson? ===== -->
+      <section
+        class="band cards-section"
+        id="kort"
+        aria-labelledby="kort-title"
+      >
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2 id="kort-title">
+                Er det <span class="parent-word" data-word="p">pappa</span>,
+                eller er det Parkinson?
+              </h2>
+              <p class="muted">Trykk på et kort for å snu det.</p>
+            </div>
+            <div class="arrows">
+              <button type="button" id="prev-card" aria-label="Forrige kort">
+                ←
+              </button>
+              <button type="button" id="next-card" aria-label="Neste kort">
+                →
+              </button>
+            </div>
+          </div>
+          <!-- Kortene lages av js/main.js ut fra innholdet i js/content.js -->
+          <div
+            class="deck"
+            id="deck"
+            tabindex="0"
+            aria-label="Kort, bla med piltastene"
+          ></div>
+        </div>
+      </section>
+
+      <!-- ===== Spørsmål og svar ===== -->
+      <section
+        class="band faq-section"
+        id="sporsmal"
+        aria-labelledby="faq-title"
+      >
+        <div class="wrap faq-grid">
           <div>
-            <h2 id="kort-title">Er det <span class="parent-word" data-word="p">pappa</span>, eller er det Parkinson?</h2>
-            <p class="muted">Trykk på et kort for å snu det.</p>
+            <h2 id="faq-title">Ting du kanskje lurer på</h2>
+            <p class="muted">
+              Mange unge tenker disse tankene uten å si dem høyt. Du er ikke
+              alene om noen av dem.
+            </p>
           </div>
-          <div class="arrows">
-            <button type="button" id="prev-card" aria-label="Forrige kort">←</button>
-            <button type="button" id="next-card" aria-label="Neste kort">→</button>
+          <div id="faq-list"></div>
+        </div>
+      </section>
+
+      <!-- ===== Quiz ===== -->
+      <section class="band" id="quiz" aria-labelledby="quiz-title">
+        <div class="wrap">
+          <h2 id="quiz-title">Myte eller fakta?</h2>
+          <div class="quiz-grid" id="quiz-list"></div>
+          <p class="quiz-score" id="quiz-score" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ===== Følelser ===== -->
+      <section class="band mood-section" id="deg" aria-labelledby="mood-title">
+        <div class="wrap">
+          <h2 id="mood-title">Hvordan har du det, egentlig?</h2>
+          <div class="mood-buttons" id="mood-buttons"></div>
+          <div class="mood-reply" id="mood-reply" aria-live="polite">
+            <p>
+              Velg det som passer best akkurat nå. Det finnes ingen feil svar.
+            </p>
           </div>
+          <p class="mood-note">
+            Ingenting du trykker på her blir lagret eller sendt noe sted.
+          </p>
         </div>
-        <!-- Kortene lages av js/main.js ut fra innholdet i js/content.js -->
-        <div class="deck" id="deck" tabindex="0" aria-label="Kort, bla med piltastene"></div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ===== Spørsmål og svar ===== -->
-    <section class="band faq-section" id="sporsmal" aria-labelledby="faq-title">
-      <div class="wrap faq-grid">
-        <div>
-          <h2 id="faq-title">Ting du kanskje lurer på</h2>
-          <p class="muted">Mange unge tenker disse tankene uten å si dem høyt. Du er ikke alene om noen av dem.</p>
+      <!-- ===== Hjelp ===== -->
+      <section class="band" id="hjelp" aria-labelledby="help-title">
+        <div class="wrap">
+          <h2 id="help-title">Snakk med noen</h2>
+          <div class="help-grid">
+            <article class="help-card">
+              <h3>Parkinsonforbundet</h3>
+              <p>
+                Har informasjon, likepersoner og tilbud for familier, også for
+                deg som er pårørende.
+              </p>
+              <a
+                href="https://parkinson.no"
+                target="_blank"
+                rel="noopener noreferrer"
+                >parkinson.no</a
+              >
+            </article>
+            <article class="help-card">
+              <h3>Ung.no</h3>
+              <p>
+                Still spørsmål helt anonymt og få svar fra fagfolk. Du kan også
+                lese hva andre i samme situasjon har spurt om.
+              </p>
+              <a
+                href="https://www.ung.no/oss"
+                target="_blank"
+                rel="noopener noreferrer"
+                >ung.no/oss</a
+              >
+            </article>
+            <article class="help-card">
+              <h3>Helsesykepleier på skolen</h3>
+              <p>
+                Har taushetsplikt og er vant til å snakke med unge om vanskelige
+                ting hjemme. Du trenger ikke ha en «god nok» grunn.
+              </p>
+            </article>
+            <article class="help-card">
+              <h3>Legen eller nevrosykepleieren</h3>
+              <p>
+                Barn og unge som pårørende har rett til informasjon tilpasset
+                alderen sin. Be
+                <span class="parent-word" data-word="p">pappa</span> om å spørre
+                ved neste kontroll om du kan bli med.
+              </p>
+            </article>
+          </div>
+          <p class="emergency">
+            Hvis noe er akutt farlig, for eksempel at noen har falt og er
+            skadet, ring 113.
+          </p>
         </div>
-        <div id="faq-list"></div>
+      </section>
+    </main>
+
+    <!-- ===== Bunntekst ===== -->
+    <footer class="band footer">
+      <div class="wrap footer-grid">
+        <p>
+          <strong>Dopamin?</strong> · Laget av Christina, som selv er pårørende.
+        </p>
+        <p>
+          Les mer om Parkinson hos
+          <a
+            href="https://parkinson.no"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Norges Parkinsonforbund</a
+          >.
+        </p>
+        <p>
+          Innholdet erstatter ikke råd fra helsepersonell. Siden bruker ingen
+          informasjonskapsler (cookies) og samler ikke inn noe om deg.
+        </p>
       </div>
-    </section>
-
-    <!-- ===== Quiz ===== -->
-    <section class="band" id="quiz" aria-labelledby="quiz-title">
-      <div class="wrap">
-        <h2 id="quiz-title">Myte eller fakta?</h2>
-        <div class="quiz-grid" id="quiz-list"></div>
-        <p class="quiz-score" id="quiz-score" aria-live="polite"></p>
-      </div>
-    </section>
-
-    <!-- ===== Følelser ===== -->
-    <section class="band mood-section" id="deg" aria-labelledby="mood-title">
-      <div class="wrap">
-        <h2 id="mood-title">Hvordan har du det, egentlig?</h2>
-        <div class="mood-buttons" id="mood-buttons"></div>
-        <div class="mood-reply" id="mood-reply" aria-live="polite">
-          <p>Velg det som passer best akkurat nå. Det finnes ingen feil svar.</p>
-        </div>
-        <p class="mood-note">Ingenting du trykker på her blir lagret eller sendt noe sted.</p>
-      </div>
-    </section>
-
-    <!-- ===== Hjelp ===== -->
-    <section class="band" id="hjelp" aria-labelledby="help-title">
-      <div class="wrap">
-        <h2 id="help-title">Snakk med noen</h2>
-        <div class="help-grid">
-          <article class="help-card">
-            <h3>Parkinsonforbundet</h3>
-            <p>Har informasjon, likepersoner og tilbud for familier, også for deg som er pårørende.</p>
-            <a href="https://parkinson.no" target="_blank" rel="noopener noreferrer">parkinson.no</a>
-          </article>
-          <article class="help-card">
-            <h3>Ung.no</h3>
-            <p>Still spørsmål helt anonymt og få svar fra fagfolk. Du kan også lese hva andre i samme situasjon har spurt om.</p>
-            <a href="https://www.ung.no/oss" target="_blank" rel="noopener noreferrer">ung.no/oss</a>
-          </article>
-          <article class="help-card">
-            <h3>Helsesykepleier på skolen</h3>
-            <p>Har taushetsplikt og er vant til å snakke med unge om vanskelige ting hjemme. Du trenger ikke ha en «god nok» grunn.</p>
-          </article>
-          <article class="help-card">
-            <h3>Legen eller nevrosykepleieren</h3>
-            <p>Barn og unge som pårørende har rett til informasjon tilpasset alderen sin. Be <span class="parent-word" data-word="p">pappa</span> om å spørre ved neste kontroll om du kan bli med.</p>
-          </article>
-        </div>
-        <p class="emergency">Hvis noe er akutt farlig, for eksempel at noen har falt og er skadet, ring 113.</p>
-      </div>
-    </section>
-  </main>
-
-  <!-- ===== Bunntekst ===== -->
-  <footer class="band footer">
-    <div class="wrap footer-grid">
-      <p><strong>Dopamin?</strong> · Laget av Christina, som selv er pårørende.</p>
-      <p>Les mer om Parkinson hos <a href="https://parkinson.no" target="_blank" rel="noopener noreferrer">Norges Parkinsonforbund</a>.</p>
-      <p>Innholdet erstatter ikke råd fra helsepersonell. Siden bruker ingen informasjonskapsler (cookies) og samler ikke inn noe om deg.</p>
-    </div>
-  </footer>
-
-</body>
+    </footer>
+  </body>
 </html>

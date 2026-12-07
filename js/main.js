@@ -291,6 +291,39 @@ document.getElementById("theme-toggle").addEventListener("click", () => {
 });
 
 /* ============================================================
+   Mobilmeny
+   Menyen er lukket på mobil og åpnes med Meny-knappen. Uten JavaScript
+   (data-menu settes bare her) vises alle lenkene som vanlig.
+   På bred skjerm ignoreres valget i CSS.
+   ============================================================ */
+const nav = document.querySelector(".nav");
+const menuToggle = document.getElementById("menu-toggle");
+
+function setMenu(open) {
+  nav.dataset.menu = open ? "open" : "closed";
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.textContent = open ? "Lukk" : "Meny";
+}
+
+setMenu(false);
+
+menuToggle.addEventListener("click", () => {
+  setMenu(nav.dataset.menu !== "open");
+});
+
+// Lukk menyen når man velger en lenke, eller trykker Escape
+document.getElementById("nav-links").addEventListener("click", (event) => {
+  if (event.target.closest("a")) setMenu(false);
+});
+
+nav.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && nav.dataset.menu === "open") {
+    setMenu(false);
+    menuToggle.focus();
+  }
+});
+
+/* ============================================================
    Hendelser – kobles på én gang, på foreldre-elementene
    (event delegation), så de virker også etter at innholdet tegnes på nytt
    ============================================================ */

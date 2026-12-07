@@ -53,7 +53,16 @@
         </svg>
         Dopamin?
       </a>
-      <div class="nav-links">
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        Meny
+      </button>
+      <div class="nav-links" id="nav-links">
         <a href="#kort">Er det Parkinson?</a>
         <a href="#sporsmal">Spørsmål</a>
         <a href="#quiz">Myte eller fakta</a>
@@ -232,23 +241,51 @@
 
     <!-- ===== Bunntekst ===== -->
     <footer class="band footer">
-      <div class="wrap footer-grid">
-        <p>
-          <strong>Dopamin?</strong> · Laget av Christina, som selv er pårørende.
+      <div class="wrap footer-inner">
+        <p class="footer-logo">Dopamin?</p>
+        <p class="footer-tagline">
+          Ærlige svar for deg som er ung og har en forelder med Parkinson.
         </p>
-        <p>
-          Les mer om Parkinson hos
-          <a
-            href="https://parkinson.no"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Norges Parkinsonforbund</a
-          >.
-        </p>
-        <p>
-          Innholdet erstatter ikke råd fra helsepersonell. Siden bruker ingen
-          informasjonskapsler (cookies) og samler ikke inn noe om deg.
-        </p>
+
+        <nav aria-label="Mer hjelp og informasjon">
+          <ul class="footer-links">
+            <li>
+              <a
+                href="https://parkinson.no"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Parkinsonforbundet</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.ung.no"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Ung.no</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.helsenorge.no"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Helsenorge</a
+              >
+            </li>
+          </ul>
+        </nav>
+
+        <div class="footer-small">
+          <p>
+            Innholdet erstatter ikke råd fra helsepersonell. Siden bruker ingen
+            informasjonskapsler (cookies) og samler ikke inn noe om deg.
+          </p>
+          <p>
+            Akutt fare? Ring <strong>113</strong>. · Laget av Christina, som
+            selv er pårørende.
+          </p>
+        </div>
       </div>
     </footer>
   </body>

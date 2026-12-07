@@ -170,18 +170,22 @@ button {
   gap: 12px 24px;
   align-items: center;
   justify-content: space-between;
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 16px max(5vw, 16px);
+  /* Samme venstrekant som innholdet (.band + .wrap), også på brede skjermer */
+  padding: 20px max(5vw, 16px, calc((100% - 1240px) / 2));
 }
 
 .logo {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font: 700 20px var(--font-display);
+  gap: 12px;
+  font: 700 26px var(--font-display);
   color: var(--ink);
   text-decoration: none;
+}
+
+.logo svg {
+  width: 46px;
+  height: 46px;
 }
 
 .logo stop:first-child {
@@ -235,6 +239,22 @@ button {
   border-color: var(--link);
 }
 
+/* Meny-knappen vises bare på mobil (se seksjon 12) */
+.menu-toggle {
+  display: none;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 2px solid var(--line);
+  border-radius: 99px;
+  background: var(--soft);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.menu-toggle:hover {
+  border-color: var(--link);
+}
+
 /* ---------- 5. Hero ---------- */
 .hero {
   padding-top: clamp(12px, 3vw, 40px);
@@ -259,7 +279,7 @@ button {
 }
 
 .hero h1 {
-  font-size: clamp(32px, 5.4vw, 56px);
+  font-size: clamp(28px, 5.4vw, 56px);
 }
 
 /* Ordet «pappa»/«mamma» i overskriften får gradient */
@@ -316,7 +336,7 @@ button {
 
 /* ---------- 6. Kort ---------- */
 .cards-section {
-  padding-top: 0;
+  padding-top: clamp(32px, 5vw, 72px);
 }
 
 .section-head {
@@ -641,52 +661,116 @@ details > div {
 .help-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-  gap: 16px;
-  margin-top: 24px;
+  gap: 40px 48px;
+  margin-top: 32px;
 }
 
 .help-card {
-  padding-top: 14px;
+  padding-top: 20px;
   border-top: 4px solid var(--accent);
 }
 
 .help-card h3 {
-  margin-bottom: 8px;
+  margin-bottom: 12px;
   font-size: 18px;
 }
 .help-card p {
   font-size: 16px;
+  line-height: 1.65;
 }
 
 .emergency {
-  margin-top: 28px;
+  margin-top: 40px;
   padding: 16px 18px;
   border-radius: 14px;
   background: var(--soft);
   font-weight: 600;
 }
 
-/* ---------- 11. Bunntekst ---------- */
+/* ---------- 11. Bunntekst ----------
+   Alltid mørk, i både lys og mørk modus. Fargen får en liten tone
+   av temafargen (blå for pappa, lilla for mamma). */
 .footer {
-  background: var(--ink);
-  color: var(--bg);
-  font-size: 15px;
+  --footer-bg: color-mix(in srgb, var(--accent) 14%, #070a14);
+  --footer-text: #e6e9f4;
+  --footer-muted: #a7aec8;
+  --footer-line: color-mix(in srgb, var(--accent) 35%, #1b2033);
+
+  padding-block: 48px 36px;
+  border-top: 4px solid var(--accent-2);
+  background: var(--footer-bg);
+  color: var(--footer-text);
+  font-size: 16px;
 }
 
-.footer a {
-  color: inherit;
-}
-
-.footer-grid {
+.footer-inner {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px 40px;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .footer p {
   margin: 0;
-  max-width: 46ch;
+}
+
+.footer a {
+  color: var(--footer-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer a:focus-visible {
+  outline-color: #fff;
+}
+
+.footer-logo {
+  font: 700 24px var(--font-display);
+}
+
+.footer-tagline {
+  max-width: 44ch;
+  margin-top: 12px;
+  color: var(--footer-muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  justify-content: center;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links a {
+  display: inline-block;
+  padding: 8px 0;
+}
+
+.footer-small {
+  width: 100%;
+  max-width: 640px;
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--footer-line);
+  color: var(--footer-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.footer-small p + p {
+  margin-top: 8px;
+}
+
+.footer-small strong {
+  color: var(--footer-text);
 }
 
 /* ---------- 12. Tilgjengelighet og mobil ---------- */
@@ -694,6 +778,48 @@ details > div {
   .hero-grid,
   .faq-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Mindre logo og kompakt meny */
+  .nav {
+    padding-block: 12px;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  .logo svg {
+    width: 38px;
+    height: 38px;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    flex-basis: 100%;
+    gap: 0;
+    padding: 8px 0 4px;
+    border-top: 1px solid var(--line);
+    font-size: 17px;
+  }
+
+  .nav-links a {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .theme-toggle {
+    align-self: flex-start;
+    margin-top: 14px;
+  }
+
+  .nav[data-menu="closed"] .nav-links {
+    display: none;
   }
 }
 
